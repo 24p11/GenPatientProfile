@@ -159,6 +159,14 @@ Le nom, la version, la source et l'empreinte du jeu de prompts sont ajoutés aux
 
 Les données PMSI, les référentiels CIM-10/CCAM/GHM et les bibliothèques de fiches ne sont pas distribués dans ce dépôt ni dans le paquet PyPI. Ils doivent être obtenus auprès des sources autorisées et placés dans les répertoires indiqués par la configuration.
 
+La dernière version publiée des référentiels profile_generation peut être téléchargée, vérifiée et installée automatiquement depuis [Zenodo](https://doi.org/10.5281/zenodo.24686299) :
+
+    genpatientprofile download-referentials
+
+Le répertoire par défaut est data/profile_generation/referentials. Une version précise et un autre emplacement peuvent être demandés avec --version et --destination. Un répertoire non vide est conservé par défaut ; --overwrite autorise son remplacement après vérification des nouvelles archives.
+Le record 24686300 est utilisé par défaut. L'option --zenodo-record accepte l'identifiant, l'URL de record ou le DOI d'un autre dépôt Zenodo respectant la même structure d'archives.
+
+
 Les éléments suivis dans Git sont uniquement le code, les tests, les modèles de prompts et le fichier de règles `templates/regles_atih.yml`. Les dossiers `data/`, `scenarios/`, `reports/` et les configurations contenant des secrets sont ignorés par Git.
 
 Pour `profile_generation`, les bibliothèques facultatives de fiches de codes peuvent être placées sous :
