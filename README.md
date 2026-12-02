@@ -18,6 +18,56 @@ GenPatientProfile prend en charge la préparation des données nécessaires à u
 
 Les appels aux modèles de langage et la production des comptes rendus sont gérés par le projet [GenReports](https://github.com/24p11/GenReports).
 
+## Positionnement dans l'architecture
+
+GenPatientProfile construit les profils, les scénarios cliniques et les prompts. Il est publié sur PyPI et utilisé par GenReports pour piloter la génération des comptes rendus.
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {
+  "background": "#ffffff",
+  "primaryColor": "#ffffff",
+  "primaryTextColor": "#111827",
+  "primaryBorderColor": "#6b7280",
+  "lineColor": "#4b5563",
+  "edgeLabelBackground": "#ffffff"
+}}}%%
+flowchart TD
+    Z["Zenodo<br/>Référentiels versionnés"]
+    P["PyPI<br/>Package GenPatientProfile"]
+
+    INPUT1["Données PMSI et profils sources<br/>CSV ou Parquet"]
+    INPUT2["Scénarios cliniques existants<br/>Parquet"]
+    OUTPUT1["Profils et scénarios enrichis<br/>Parquet"]
+    OUTPUT2["Comptes rendus synthétiques<br/>et formulations JSON"]
+
+    GPP["GenPatientProfile"]
+    GR["GenReports"]
+    LLM["Mistral API<br/>Génération directe ou batch"]
+
+    GPP -->|"release"| P
+    P -->|"dépendance Python"| GR
+
+    Z -->|"téléchargement des référentiels"| GPP
+    Z -->|"téléchargement des référentiels"| GR
+
+    INPUT1 --> GPP
+    GPP --> OUTPUT1
+    OUTPUT1 --> GR
+    INPUT2 --> GR
+
+    GR -->|"construction des prompts<br/>avec GenPatientProfile"| LLM
+    LLM -->|"réponses générées"| GR
+    GR --> OUTPUT2
+
+    classDef standard fill:#ffffff,stroke:#6b7280,stroke-width:1.5px,color:#111827;
+    classDef patientProfile fill:#dbeafe,stroke:#2563eb,stroke-width:3px,color:#172554;
+    classDef reports fill:#dcfce7,stroke:#16a34a,stroke-width:3px,color:#052e16;
+
+    class Z,P,INPUT1,INPUT2,OUTPUT1,OUTPUT2,LLM standard;
+    class GPP patientProfile;
+    class GR reports;
+```
+
 ## Installation
 
 Depuis PyPI :
