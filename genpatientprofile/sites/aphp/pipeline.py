@@ -157,6 +157,10 @@ class APHPPipeline(BasePipeline):
         return CodeCardsRegistry.from_dirs(
             exact_dir=exact_dir,
             category_dir=category_dir,
+            resolutions_path=(
+                Path(data_config["code_card_resolutions"])
+                if data_config.get("code_card_resolutions") else None
+            ),
         )
 
 

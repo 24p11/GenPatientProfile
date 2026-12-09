@@ -281,3 +281,8 @@ Pour ajouter un pipeline :
 ## Licence
 
 Ce projet est distribué sous la licence [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](LICENSE.md).
+
+## Fiches CIM-10
+
+La lecture des nouvelles livraisons, l’export du résolveur officiel et la
+compatibilité avec les fiches Zenodo sont décrits dans [ce guide](docs/code-cards.md).

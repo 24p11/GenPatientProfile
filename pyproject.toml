@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "GenPatientProfile"
-version = "0.1.1"
+version = "0.1.2"
 description = "Génération de profils patients et de scénarios cliniques synthétiques"
 readme = "README.md"
 license-files = ["LICENSE.md"]
